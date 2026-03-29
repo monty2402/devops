@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: monty-ingress
+  labels:
+    app.kubernetes.io/name: monty-ingress
+spec:
+  rules:
+  - host: monty-demo-ingress.com
+    http:
+      paths:
+      - pathType: Prefix
+        path: "/"
+        backend:
+          service:
+            name: monty
+
+            port: 
+              number: 4000

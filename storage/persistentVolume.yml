@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: monty-pv
+spec:
+  capacity:
+    storage: 5Gi    
+  accessModes:
+    - ReadWriteOnce
+  hostPath: 
+    path: /mnt/data
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: local-pv
+
